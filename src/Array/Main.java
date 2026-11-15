@@ -2,7 +2,7 @@ package Array;
 
 import java.util.Arrays;
 
-// In java we call methods (methods) because they are called in classes , and functions are called (functions) cause they don't need to be called in classes
+// In java, we call methods (methods) because they are called in classes , and functions are called (functions) cause they don't need to be called in classes
 
 public class Main {
 
