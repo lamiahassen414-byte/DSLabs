@@ -1,10 +1,10 @@
 package SinglyLinkedList;
 
 public class SinglyLinkedList<E> {
-
     private Node<E> head=null;
     private Node<E> tail=null;
-    private int size=0;
+    private int size = 0;
+
 
     public int size(){
         return size;
@@ -12,37 +12,117 @@ public class SinglyLinkedList<E> {
 
     public boolean isEmpty(){
         return size()==0;
+
     }
 
-    public void addFirst(E data){
-        Node<E> newNode= new Node(data, head);
-        head= newNode;
-        if(isEmpty())
-            tail= head;
 
+    public void addFirst(E data){
+        Node<E> newNode=new Node(data , head);
+        head =newNode;
+        if (isEmpty())
+            tail=head;
+
+        size++;
+
+
+    }
+
+
+    public E getFirst(){
+        if(isEmpty())return null;
+        return head.getData();
+
+    }
+
+    public  E removeFirst(){
+        E delete = head.getData(); // نخزن الي ب نحذفه في متغير وهو اول node
+        head=head.getNext(); // يصبح headال node الثانيه لكي نحذف الاولى
+        size--;
+        if(isEmpty())// اذا كانت فاضيه
+            tail=head;
+        return delete;
+    }
+
+    public void addLast(E data){
+        Node<E> newNode=new Node(data ,null);// ننشى node  جديده لكي نضيفها للاخير ونخليها تئشر لل null
+        if(isEmpty())
+            head =newNode;
+        else
+            tail.setNext(newNode);//next
+
+        tail=newNode;
         size++;
     }
 
-    public E getFirst(){
-        return head.getData();
-    }
 
-    public E getLast(){
+    public E getlast(){   // لكي نعرف من الاخيره
+        if(isEmpty())return null;
         return tail.getData();
     }
 
-    class Node<E> {
+    public E removeLast(){
+        if (isEmpty()) return null;
+        E dalete = tail.getData();
+        if (head==tail){
+            head=null;
+            tail=null;
+        }
+        else {
+            Node<E> temp =head; // سوينا مؤشر لكي ياشر على node   وخليناه يبدا من البدايه
+            while (temp.getNext()!=tail){
+                temp=temp.getNext();
+            }
 
+            temp.setNext((null)); //خرج من while
+            tail=temp;
+        }
+        size--;
+        return dalete;
+    }
+
+    public void addAtPosition(E data, int position){
+        if(position<=0 || position>size+1)
+            throw new IllegalArgumentException("invalid position");
+
+        Node<E> newNode=new Node(data , null);
+        Node<E> temp=head;
+        int count=1;
+        while (count<position-1){
+            temp=temp.getNext();
+            count++;
+        }
+        newNode.setNext(temp.getNext());
+        temp.setNext(newNode);
+        if(newNode.getNext()==null)
+            tail=newNode;
+        size++;
+    }
+
+    public void display(){
+        Node<E>temp=head;
+        while (temp!=null){
+            System.out.print(temp.getData()+"--->");
+            temp=temp.getNext();
+        }
+        System.out.println("null \n");
+
+    }
+
+    public E getLast() {
+        if(isEmpty())return null;
+        return tail.getData();
+    }
+
+    class Node<E>{
         private E data;
         private Node<E> next;
 
-
         public Node(E data, Node<E> next) {
-            this.data = data;
-            this.next = next;
+            this.data =data;
+            this.next=next;
         }
 
-        public E getData() {
+        public E getData(){
             return data;
         }
 
@@ -58,5 +138,6 @@ public class SinglyLinkedList<E> {
             this.next = next;
         }
     }
+
 
 }
