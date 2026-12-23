@@ -15,8 +15,8 @@ public class Arrayss {
     }
 
     public void reverse_traversal(int []a) {
-        for (int e = a.length - 1; e >= 0; e--) {
-            System.out.println("Index:[" + e + "]" + a[e]);
+        for (int i = a.length - 1; i >= 0; i--) {
+            System.out.println("Index:[" + i + "]" + a[i]);
         }
 
     }

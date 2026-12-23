@@ -80,7 +80,7 @@ public class SinglyLinkedList<E> {
         return dalete;
     }
 
-    public void addAtPositionn(E data, int position){
+    public void addAtPosition(E data, int position){
         if(position<=0 || position>size+1)
             throw new IllegalArgumentException("invalid position");
 

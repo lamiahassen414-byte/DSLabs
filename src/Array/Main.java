@@ -12,7 +12,7 @@ public class Main {
         Scanner scanner= new Scanner(System.in);
 
         Arrayss arr= new Arrayss();
-        int []num= {3,7,8,4,2,8,12};
+        int []num= {3,7,8,4,2,9,12};
         int []nums= new int[5];
 
        /* num[0] = scanner.nextInt();

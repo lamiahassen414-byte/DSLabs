@@ -57,7 +57,7 @@ private int size= 0;
         this.prev = prev;
     }
 
-    public void setDaata(E data) {
+    public void setData(E data) {
         this.data = data;
     }
 
