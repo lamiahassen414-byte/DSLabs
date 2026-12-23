@@ -123,14 +123,14 @@ public class CircularlyLinkedList<E> {
     public void display(){
         if(isEmpty())
             return;
-        Node<E>  temp= tail.getNext();
+        Node<E>  temp1= tail.getNext();
 
         do{
-            System.out.println(temp.getData() + "-->");
-            temp= temp.getNext();
+            System.out.println(temp1.getData() + "-->");
+            temp1= temp1.getNext();
         }
-        while(temp!= tail.getNext());
-        System.out.println("Go First:" + temp.getData());
+        while(temp1!= tail.getNext());
+        System.out.println("Go First:" + temp1.getData());
 
 
     }
