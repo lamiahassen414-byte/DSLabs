@@ -8,7 +8,7 @@ public class Main {
         clist.addFirst(3);
         clist.addLast(5);
         clist.addFirst(11);
-        clist.addLast(4);
+        clist.addLast(9);
         System.out.println(clist.getFirst());
         System.out.println(clist.getLast());
         clist.removeFirst();

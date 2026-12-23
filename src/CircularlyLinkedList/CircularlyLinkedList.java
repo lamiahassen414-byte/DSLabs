@@ -130,7 +130,7 @@ public class CircularlyLinkedList<E> {
             temp= temp.getNext();
         }
         while(temp!= tail.getNext());
-        System.out.println("Go First:" + temp.getData());
+        System.out.println("Goo First:" + temp.getData());
 
 
     }
